@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="Découvrez ROH-ROH : une sélection pointue de pièces de mode premium signées Nike, Louis Vuitton, Dior, Stone Island, C.P. Company et Ralph Lauren.">
+  <title>ROH-ROH — Le luxe, choisi avec goût</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #171714;
+      --muted: #77766f;
+      --paper: #f5f2ec;
+      --white: #fffefa;
+      --line: rgba(23, 23, 20, .15);
+      --accent: #8d2923;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .announcement { padding: 10px 20px; color: #f5f2ec; background: var(--ink); text-align: center; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .header { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; min-height: 82px; padding: 0 6.2%; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .brand { font-size: 23px; font-weight: 700; letter-spacing: .22em; }
+    .brand span { color: var(--accent); }
+    .nav { display: flex; gap: 34px; align-items: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .nav a, .text-link { transition: opacity .2s ease; }
+    .nav a:hover, .text-link:hover { opacity: .58; }
+    .header-note { color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+    .hero { display: grid; grid-template-columns: 46% 54%; min-height: min(690px, 76vw); max-height: 760px; }
+    .hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 9% 9% 9% 13.5%; }
+    .eyebrow { margin: 0 0 22px; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 520px; margin-bottom: 23px; font-family: var(--serif); font-size: clamp(44px, 5.3vw, 75px); font-weight: 500; line-height: 1.02; letter-spacing: -.04em; }
+    .hero-copy > p:not(.eyebrow) { max-width: 350px; margin-bottom: 34px; color: #626159; font-size: 14px; line-height: 1.9; }
+    .button { display: inline-flex; min-height: 51px; align-items: center; justify-content: center; gap: 22px; padding: 0 23px; color: var(--white); background: var(--ink); font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; transition: background .2s ease, transform .2s ease; }
+    .button:hover { transform: translateY(-2px); background: var(--accent); }
+    .button .arrow { font-size: 17px; font-weight: 400; }
+    .hero-image { position: relative; min-height: 480px; overflow: hidden; background: #d3cec4; }
+    .hero-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 43%; }
+    .hero-image:after { position: absolute; inset: 0; content: ''; background: linear-gradient(90deg, rgba(20,19,16,.09), transparent 35%), linear-gradient(0deg, rgba(20,19,16,.22), transparent 40%); pointer-events: none; }
+    .image-caption { position: absolute; z-index: 1; right: 7%; bottom: 7%; color: white; font-family: var(--serif); font-size: 20px; font-style: italic; }
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); padding: 25px 8%; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #efebe3; }
+    .trust-item { display: flex; justify-content: center; gap: 12px; align-items: center; color: #4f4e47; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .trust-item + .trust-item { border-left: 1px solid var(--line); }
+    .trust-icon { color: var(--accent); font-size: 16px; }
+    .section { padding: 100px 8%; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 35px; }
+    .section-head .eyebrow { margin-bottom: 12px; }
+    h2 { margin-bottom: 0; font-family: var(--serif); font-size: clamp(34px, 4vw, 48px); font-weight: 500; letter-spacing: -.025em; }
+    .text-link { padding-bottom: 5px; border-bottom: 1px solid var(--ink); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .collections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .collection { position: relative; min-height: 405px; overflow: hidden; background: #d9d4ca; }
+    .collection img { display: block; width: 100%; height: 100%; min-height: 405px; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .collection:hover img { transform: scale(1.035); }
+    .collection:after { position: absolute; inset: 35% 0 0; content: ''; background: linear-gradient(transparent, rgba(13,13,12,.66)); }
+    .collection-info { position: absolute; z-index: 1; right: 23px; bottom: 24px; left: 23px; color: white; }
+    .collection-info p { margin-bottom: 8px; font-size: 9px; letter-spacing: .17em; text-transform: uppercase; }
+    .collection-info h3 { margin-bottom: 12px; font-family: var(--serif); font-size: 30px; font-weight: 500; }
+    .collection-info span { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .brands { padding: 49px 8%; color: #f5f2ec; background: #24231f; text-align: center; }
+    .brands .eyebrow { color: #c9a99d; }
+    .brands h2 { margin-bottom: 32px; font-size: 32px; }
+    .brand-list { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 6%; color: #ddd9d0; }
+    .brand-list span { font-family: var(--serif); font-size: clamp(15px, 2vw, 23px); letter-spacing: .07em; }
+    .brand-list span:nth-child(2), .brand-list span:nth-child(4) { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .16em; }
+    .editorial { display: grid; grid-template-columns: 1fr 1fr; min-height: 430px; background: #e8e3da; }
+    .editorial-image { min-height: 430px; overflow: hidden; }
+    .editorial-image img { width: 100%; height: 100%; object-fit: cover; }
+    .editorial-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 10%; }
+    .editorial-copy h2 { max-width: 430px; margin-bottom: 20px; font-size: clamp(35px, 4vw, 51px); }
+    .editorial-copy > p:not(.eyebrow) { max-width: 400px; margin-bottom: 28px; color: #626159; font-size: 13px; line-height: 1.9; }
+    .newsletter { padding: 80px 20px; text-align: center; }
+    .newsletter .eyebrow { margin-bottom: 13px; }
+    .newsletter h2 { margin-bottom: 13px; font-size: 39px; }
+    .newsletter p { margin-bottom: 0; color: var(--muted); font-size: 12px; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px 8%; border-top: 1px solid var(--line); color: #68675f; font-size: 10px; letter-spacing: .07em; }
+    footer .brand { color: var(--ink); font-size: 17px; }
+    @media (max-width: 760px) {
+      .announcement { font-size: 8px; }
+      .header { min-height: 68px; padding: 0 5%; }
+      .brand { font-size: 19px; }
+      .nav { gap: 17px; font-size: 9px; }
+      .nav a:nth-child(2) { display: none; }
+      .header-note { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { min-height: 405px; padding: 62px 8%; }
+      .hero-image { min-height: 420px; }
+      .trust-row { padding: 18px 4%; }
+      .trust-item { flex-direction: column; gap: 5px; text-align: center; font-size: 8px; }
+      .section { padding: 68px 6%; }
+      .collections { grid-template-columns: 1fr; gap: 13px; }
+      .collection, .collection img { min-height: 360px; max-height: 470px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .brands { padding: 43px 6%; }
+      .brand-list { gap: 22px 8%; }
+      .editorial { grid-template-columns: 1fr; }
+      .editorial-image { min-height: 310px; max-height: 410px; }
+      .editorial-copy { padding: 58px 8%; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="announcement">Une sélection premium, pensée pour durer&nbsp; · &nbsp;Pièces choisies avec soin</div>
+  <header class="header">
+    <a class="brand" href="#accueil" aria-label="ROH-ROH, accueil">ROH<span>·</span>ROH</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#selection">La sélection</a>
+      <a href="#maison">Notre univers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="header-note">Le style, sans compromis.</span>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow">L'allure est dans le détail</p>
+        <h1>Les belles pièces se reconnaissent.</h1>
+        <p>Une sélection exigeante de maisons iconiques et de pièces qui ont du caractère. Trouvez celle qui vous ressemble.</p>
+        <a class="button" href="#selection">Découvrir la sélection <span class="arrow">↗</span></a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="Silhouettes élégantes dans une rue parisienne" fetchpriority="high">
+        <span class="image-caption">Une allure. La vôtre.</span>
+      </div>
+    </section>
+
+    <section class="trust-row" aria-label="Les engagements ROH-ROH">
+      <div class="trust-item"><span class="trust-icon">✳</span><span>Des marques iconiques</span></div>
+      <div class="trust-item"><span class="trust-icon">◇</span><span>Une sélection pointue</span></div>
+      <div class="trust-item"><span class="trust-icon">♡</span><span>Du style, pour longtemps</span></div>
+    </section>
+
+    <section class="section" id="selection">
+      <div class="section-head">
+        <div><p class="eyebrow">Le vestiaire ROH-ROH</p><h2>À chacun son essentiel.</h2></div>
+        <a class="text-link" href="#maisons">Explorer les maisons&nbsp; ↗</a>
+      </div>
+      <div class="collections">
+        <a class="collection" href="#maisons">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Silhouette mode en extérieur" loading="lazy">
+          <div class="collection-info"><p>Le vestiaire au quotidien</p><h3>Casual &amp; urbain</h3><span>Explorer la sélection&nbsp; ↗</span></div>
+        </a>
+        <a class="collection" href="#maisons">
+          <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Détail d'une tenue élégante" loading="lazy">
+          <div class="collection-info"><p>La pièce qui change tout</p><h3>Élégance affirmée</h3><span>Explorer la sélection&nbsp; ↗</span></div>
+        </a>
+        <a class="collection" href="#maisons">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Pièces mode soigneusement sélectionnées" loading="lazy">
+          <div class="collection-info"><p>Un style bien à vous</p><h3>Les incontournables</h3><span>Explorer la sélection&nbsp; ↗</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="brands" id="maisons">
+      <p class="eyebrow">Les signatures qui nous inspirent</p>
+      <h2>Des maisons de caractère.</h2>
+      <div class="brand-list" aria-label="Marques sélectionnées">
+        <span>NIKE</span><span>LOUIS VUITTON</span><span>C.P. COMPANY</span><span>DIOR</span><span>STONE ISLAND</span><span>RALPH LAUREN</span>
+      </div>
+    </section>
+
+    <section class="editorial" id="maison">
+      <div class="editorial-image">
+        <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Une sélection de vêtements aux matières et coupes soignées" loading="lazy">
+      </div>
+      <div class="editorial-copy">
+        <p class="eyebrow">Moins, mais mieux choisi</p>
+        <h2>Le luxe n'a pas besoin d'en faire trop.</h2>
+        <p>Nous aimons les belles coupes, les détails justes et les marques qui ont une vraie histoire. ROH-ROH réunit des pièces singulières pour composer un vestiaire qui vous ressemble.</p>
+        <a class="button" href="#selection">Trouver votre pièce <span class="arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="newsletter" id="contact">
+      <p class="eyebrow">Entrez dans notre univers</p>
+      <h2>Votre prochain coup de cœur vous attend.</h2>
+      <p>Parcourez notre sélection et laissez-vous inspirer.</p>
+      <div style="margin-top: 24px"><a class="button" href="#selection">Voir la sélection <span class="arrow">↗</span></a></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#accueil">ROH<span>·</span>ROH</a>
+    <span>Une sélection de vêtements de caractère.</span>
+    <span>© 2026 ROH-ROH</span>
+  </footer>
+</body>
+</html>
